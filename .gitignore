@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# colcon (Ubuntu)
+build/
+install/
+log/
+
+# 数据与模型（不进 git，见 AGENTS.md）
+data/
+bags/
+*.db3
+*.mcap
+*.pt
+*.onnx
+debug_out/
+
+# 编辑器
+.vscode/
+.idea/
