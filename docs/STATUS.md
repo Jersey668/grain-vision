@@ -8,6 +8,18 @@
 
 ## 交接记录（新的写在最上面）
 
+### 2026-11-28（晚）· Claude Code
+
+- 做了：
+  - `docs/INTERFACE.md`：给团队的对接说明（接口版本 1），9 条需要团队配合的改动。
+  - `grain_vision` 包（ament_python）：`core/` 几何算法（托盘单帧测量 + ID 跟踪、粮袋分割与候选判定、满托袋数估计、到位门控、合成场景）；`ros/vision_node.py` 按团队 `DetectPallet` / `DetectBags` 原样提供服务，托盘稳定性复用团队的 `assess_pallet()`；`launch/vision.launch.py`；`config/vision.yaml`、`config/desk_test.yaml`。
+  - 工具：`tools/capture_realsense.py`（pyrealsense2 取图，不用 ROS）、`tools/detect_offline.py`（离线检测并出图）。
+  - 测试清单 `docs/hw_tests/01_desk_test.md`。
+- 验证：Windows 上 31 个单元测试通过（Python 3.10 venv，合成数据）；`vision_node.py`、启动文件只做了语法编译和 pyflakes。
+- **没验证**：没有在 Ubuntu / Jazzy 上构建和运行过；没有用真实 D435i 跑过；`capture_realsense.py` 没连过相机。算法阈值都是合成数据上的初值。
+- 设计要点：粮袋分割 = 高度图 + 接缝凹陷（闭运算核 = 0.8 × 袋宽）+ 距离变换取种子 + scikit-image 按高度分水岭；不确定的一律不作为候选。新增依赖 `python3-skimage`。
+- 下一步：Ubuntu 上按 `01_desk_test.md` B 部分跑；用 D435i 拍替代物数据（A 部分）调参；把 INTERFACE.md 交给团队确认。
+
 ### 2026-11-28（下午）· Claude Code
 
 - 做了：读了团队交接包 `grain_place_ws_团队交接_20261124`（源码和文档解压到本机临时目录阅读，交接包本身已加入 `.gitignore`）。按此重写 `docs/PLAN.md` 为 v0.4：视觉改为按团队已定义的 `DetectPallet` / `DetectBags` 原样实现、替换模拟感知节点；废弃 v0.2–v0.3 自定义接口和假结果模式；托盘稳定性复用团队的 `assess_pallet()`；列出 8 条需要团队配合的改动（§4，最重要的是实机没有“全量库存”来建碰撞场景）。

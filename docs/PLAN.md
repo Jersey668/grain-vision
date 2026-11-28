@@ -1,6 +1,8 @@
 # 成品粮卸车码垛 · 视觉模块规划
 
 > 状态：v0.4（2026-11-28）。基于团队交接工程 `grain_place_ws`（2026-11-24）重写。剩余问题见 §10。
+>
+> **进度（2026-11-28）**：M0 完成（对接说明 `docs/INTERFACE.md`、包骨架、节点）；M2 / M3 的几何算法第一版完成，只在合成数据上测过；M1 的取图和离线检测工具已写好，待用真实 D435i 运行。
 
 ## 0. 这一版改了什么
 
@@ -254,26 +256,4 @@ flowchart LR
 
 ## 13. 仓库结构
 
-```
-grain-vision/                     # 本仓库 = 一个 ROS 2 包
-├── package.xml / setup.py        # ament_python，依赖 grain_interfaces、grain_unloading
-├── AGENTS.md / CLAUDE.md / README.md
-├── config/vision.yaml            # 相机、滤波、阈值（场景参数读团队 YAML）
-├── launch/vision.launch.py       # realsense-ros + vision_node
-├── grain_vision/
-│   ├── core/                     # 纯 Python，不 import ROS
-│   │   ├── geometry.py           # 点云、坐标变换
-│   │   ├── pallet.py             # §6.1
-│   │   ├── bags.py               # §6.2
-│   │   ├── stack.py              # §6.3
-│   │   └── calib.py              # 手眼
-│   └── ros/
-│       └── vision_node.py        # 服务、话题、到位门控、TF
-├── tools/                        # 离线取图、标注、评估、手眼标定
-├── tests/                        # 合成场景 + 单元测试（Windows 可跑）
-└── docs/
-    ├── PLAN.md                   # 本文件
-    ├── INTERFACE.md              # 与团队的对接说明（M0）
-    ├── STATUS.md                 # 交接记录
-    └── hw_tests/                 # Ubuntu / 上机测试清单
-```
+实际结构见 `README.md`。还没做的：手眼标定工具（`grain_vision/core/calib.py` + `tools/`，M4）、标注与评估脚本（M1）。

@@ -1,0 +1,61 @@
+# Vision-only parameters for grain_vision/vision_node.
+# Scene parameters (observation poses, view rectangles, pallet / bag sizes,
+# ground_z, truck_top, pallet stability thresholds) are NOT here: they come
+# from the team's scene YAML passed as scene_config (see docs/INTERFACE.md).
+# All values are first guesses from synthetic data; tune them on real D435i data.
+vision_node:
+  ros__parameters:
+    # Inputs (realsense-ros 4.x default names with namespace=camera, name=camera)
+    depth_topic: /camera/camera/depth/image_rect_raw
+    depth_info_topic: /camera/camera/depth/camera_info
+    joint_states_topic: /joint_states
+    base_frame: base_link
+    depth_scale: 0.001          # 16UC1 millimetres -> metres
+    min_depth: 0.2
+    max_depth: 3.0
+    tf_timeout: 0.2
+
+    # Pallet (per-frame measurement; acceptance by the team's assess_pallet)
+    pallet_rate_hz: 10.0
+    pallet_pixel_stride: 2
+    pallet_reference_yaw: 0.0   # resolves the 90/180 degree yaw ambiguity of the outline
+    pallet_grid_resolution: 0.005
+    pallet_close_size: 0.06     # bridges gaps between deck boards
+    pallet_size_tolerance: 0.06
+    pallet_top_band: 0.03
+    pallet_empty_clearance: 0.03
+    pallet_empty_margin: 0.03
+    pallet_empty_max_area: 0.005
+    pallet_id_jump_distance: 0.10
+    pallet_id_jump_yaw: 0.2
+    pallet_miss_limit: 5
+    bags_per_layer: 5
+
+    # Bags
+    bag_frames: 3               # median of this many fresh frames
+    bag_frame_timeout: 1.0
+    bag_pixel_stride: 1
+    bag_grid_resolution: 0.005
+    bag_floor_clearance: 0.03
+    bag_view_margin: 0.15
+    bag_seam_depth: 0.008
+    bag_seam_kernel: 0.0        # 0 = 0.8 x bag width (from bag_size in the scene YAML)
+    bag_step_height: 0.03
+    bag_marker_distance: 0.0    # 0 = 0.17 x bag width
+    bag_size_tolerance: 0.25
+    bag_cover_height: 0.03
+    bag_cover_fraction: 0.02
+    bag_unknown_fraction: 0.25
+    bag_max_plane_rms: 0.025
+    max_result_age: 0.8         # coordinator rejects observations older than 1 s
+    obstacle_voxel: 0.02
+
+    # Temporary camera mount until the camera is in the URDF (docs/INTERFACE.md section 6, item 7)
+    publish_camera_tf: false
+    camera_parent_frame: tool0
+    camera_child_frame: camera_link
+    camera_mount_xyz: [0.0, 0.0, 0.0]
+    camera_mount_rpy: [0.0, 0.0, 0.0]
+
+    # Save every service call's depth + transform as .npz for offline replay ('' = off)
+    debug_dir: ''
