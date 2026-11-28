@@ -11,6 +11,9 @@ build/
 install/
 log/
 
+# 团队交接包（约 1 GB，只作本地参考）
+grain_place_ws_*/
+
 # 数据与模型（不进 git，见 AGENTS.md）
 data/
 bags/
